@@ -1,0 +1,18 @@
+{
+  "name": "jasonvaders",
+  "version": "1.0.0",
+  "description": "A Space Invaders inspired game using Python and TypeScript",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc --watch",
+    "dev": "tsc --watch"
+  },
+  "keywords": ["game", "space-invaders", "typescript"],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "typescript": "^5.3.3"
+  }
+}

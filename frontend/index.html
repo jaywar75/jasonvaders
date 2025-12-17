@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JasonVaders - Space Invaders</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: 'Courier New', monospace;
+            color: #0f0;
+        }
+        
+        #game-container {
+            text-align: center;
+        }
+        
+        #game-canvas {
+            border: 2px solid #0f0;
+            background: #111;
+        }
+        
+        #score {
+            margin-top: 20px;
+            font-size: 24px;
+        }
+        
+        .controls {
+            margin-top: 20px;
+            font-size: 14px;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: #111;
+            border: 3px solid #0f0;
+            padding: 40px;
+            text-align: center;
+            border-radius: 10px;
+            min-width: 400px;
+        }
+
+        .modal h2 {
+            color: #0f0;
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+
+        .modal p {
+            color: #0f0;
+            font-size: 24px;
+            margin: 10px 0;
+        }
+
+        .modal button {
+            background: #0f0;
+            color: #000;
+            border: none;
+            padding: 15px 30px;
+            font-size: 20px;
+            font-family: 'Courier New', monospace;
+            cursor: pointer;
+            margin-top: 20px;
+            border-radius: 5px;
+        }
+
+        .modal button:hover {
+            background: #0c0;
+        }
+
+        .countdown {
+            font-size: 72px;
+            color: #ff0;
+            margin: 20px 0;
+        }
+
+        .title-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .alien-boss {
+            width: 48px;
+            height: 48px;
+            position: relative;
+            image-rendering: pixelated;
+        }
+
+        h1 {
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+    <div id="game-container" style="display: none;">
+        <div class="title-container">
+            <canvas id="alien-boss-left" class="alien-boss" width="48" height="48"></canvas>
+            <h1>JASONVADERS</h1>
+            <canvas id="alien-boss-right" class="alien-boss" width="48" height="48"></canvas>
+        </div>
+        <canvas id="game-canvas"></canvas>
+        <div id="score">Score: 0 | Lives: 3 | Level: 1</div>
+        <div class="controls">
+            Use Arrow Keys ← → ↑ ↓ to move | Space to shoot
+        </div>
+    </div>
+
+    <!-- Start Screen Modal -->
+    <div id="start-screen-modal" class="modal active">
+        <div class="modal-content">
+            <h2>JASONVADERS</h2>
+            <p style="margin: 30px 0;">Ready to defend Earth from alien invaders?</p>
+            <button id="start-btn">Start Game (Y)</button>
+            <p style="font-size: 14px; margin-top: 20px; color: #888;">Press Y to start</p>
+        </div>
+    </div>
+
+    <!-- Game Over Modal -->
+    <div id="game-over-modal" class="modal">
+        <div class="modal-content">
+            <h2>GAME OVER</h2>
+            <p>Final Score: <span id="final-score">0</span></p>
+            <button id="restart-btn">Play Again (Y)</button>
+            <p style="font-size: 14px; margin-top: 20px; color: #888;">Press Y to play again | Press N to exit</p>
+        </div>
+    </div>
+
+    <!-- Level Complete Modal -->
+    <div id="level-complete-modal" class="modal">
+        <div class="modal-content">
+            <h2>LEVEL COMPLETE!</h2>
+            <p>Score: <span id="level-score">0</span></p>
+            <p>Get ready for Level <span id="next-level">2</span></p>
+            <div class="countdown" id="countdown">3</div>
+        </div>
+    </div>
+
+    <!-- Lives Remaining Modal -->
+    <div id="lives-remaining-modal" class="modal">
+        <div class="modal-content">
+            <h2>HIT!</h2>
+            <p>You have <span id="remaining-lives">2</span> lives remaining</p>
+            <p>Game will resume in:</p>
+            <div class="countdown" id="lives-countdown">3</div>
+        </div>
+    </div>
+
+    <script src="/dist/game.js"></script>
+</body>
+</html>

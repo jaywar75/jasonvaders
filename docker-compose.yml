@@ -1,0 +1,15 @@
+services:
+  jasonvaders:
+    build: .
+    container_name: jasonvaders
+    ports:
+      - "10001:10001"
+    volumes:
+      - .:/app
+      - /app/node_modules
+    environment:
+      - FLASK_ENV=development
+      - PYTHONUNBUFFERED=1
+      - PORT=10001
+    stdin_open: true
+    tty: true

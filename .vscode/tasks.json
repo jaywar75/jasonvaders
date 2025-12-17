@@ -1,0 +1,19 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Run jasonvaders with Docker",
+			"type": "shell",
+			"command": "docker-compose up",
+			"isBackground": true,
+			"problemMatcher": []
+		},
+		{
+			"label": "Start jasonvaders",
+			"type": "shell",
+			"command": "docker-compose up",
+			"isBackground": true,
+			"problemMatcher": []
+		}
+	]
+}

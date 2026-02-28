@@ -16,6 +16,10 @@ CORS(app)
 def index():
     return render_template('index.html')
 
+@app.route('/about')
+def about():
+    return render_template('about.html')
+
 @app.route('/dist/<path:filename>')
 def serve_dist(filename):
     return send_from_directory('../dist', filename)
